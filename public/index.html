@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101728">
+  <title>UNO Arena — Online Multiplayer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <main id="app">
+    <section id="menu" class="screen menu-screen active">
+      <nav class="topbar">
+        <button class="icon-button" id="profileBtn" aria-label="Profile">👤</button>
+        <div class="top-actions">
+          <button class="icon-button" id="soundBtn" aria-label="Toggle sound">🔊</button>
+          <button class="icon-button" id="settingsBtn" aria-label="Settings">⚙️</button>
+        </div>
+      </nav>
+
+      <div class="menu-content">
+        <div class="logo" aria-label="UNO Arena">
+          <div class="logo-shadow">UNO</div>
+          <div class="logo-main">UNO</div>
+          <span>ARENA</span>
+        </div>
+        <p class="tagline">Play. Connect. Dominate.</p>
+        <div class="menu-buttons">
+          <button class="primary-button" id="quickPlay"><span>🎮</span> Play Online</button>
+          <button class="secondary-button" id="createRoom"><span>＋</span> Create Private Room</button>
+          <button class="secondary-button" id="joinRoom"><span>🔗</span> Join Room</button>
+          <button class="text-button" id="howTo"><span>?</span> How to Play</button>
+        </div>
+      </div>
+      <footer class="menu-footer"><span>2–10 players</span><i></i><span>Real-time online</span></footer>
+    </section>
+
+    <section id="lobby" class="screen lobby-screen">
+      <nav class="lobby-nav">
+        <button class="icon-button" id="lobbyBack">←</button>
+        <div><small>PRIVATE ROOM</small><strong id="lobbyCode">------</strong></div>
+        <button class="copy-button" id="copyCode">Copy</button>
+      </nav>
+      <div class="lobby-layout">
+        <aside class="lobby-panel">
+          <h2>Players <span id="playerCount">1 / 6</span></h2>
+          <div id="lobbyPlayers" class="player-grid"></div>
+        </aside>
+        <aside class="settings-panel">
+          <h2>Game Settings</h2>
+          <label>Maximum players
+            <select id="maxPlayers"><option>2</option><option>4</option><option selected>6</option><option>8</option><option>10</option></select>
+          </label>
+          <label>Turn timer
+            <select id="turnTimeout"><option value="15000">15 sec</option><option value="30000" selected>30 sec</option><option value="60000">60 sec</option></select>
+          </label>
+          <label class="switch-row">Draw until playable
+            <input type="checkbox" id="drawUntilPlayable"><span></span>
+          </label>
+          <button class="primary-button start-button" id="startGame" disabled>Start Game</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="game" class="screen game-screen">
+      <header class="game-header">
+        <button class="icon-button" id="leaveGame">←</button>
+        <div class="room-pill"><span id="gameDirection">↻</span> <strong id="gameCode">ROOM</strong></div>
+        <button class="icon-button" id="gameChat">💬</button>
+      </header>
+
+      <div class="table">
+        <div id="opponents" class="opponents"></div>
+        <div class="center-zone">
+          <div class="draw-pile" id="drawPile"><div class="card back-card"></div><small>DRAW</small></div>
+          <div class="discard-zone">
+            <div id="discardCard" class="card discard-card"></div>
+            <div id="colorIndicator" class="color-indicator"></div>
+          </div>
+        </div>
+        <div id="turnBanner" class="turn-banner">Waiting...</div>
+        <div class="hand-zone">
+          <div id="myCards" class="my-cards"></div>
+          <div class="game-controls">
+            <button class="uno-button" id="unoBtn" disabled>UNO!</button>
+            <button class="draw-button" id="drawBtn" disabled>Draw Card</button>
+          </div>
+        </div>
+      </div>
+      <div id="actionFeed" class="action-feed"></div>
+      <aside id="chatPanel" class="chat-panel">
+        <header><strong>Room chat</strong><button id="closeChat">×</button></header>
+        <div id="chatMessages"></div>
+        <form id="chatForm"><input id="chatInput" maxlength="300" placeholder="Say something..."><button>Send</button></form>
+      </aside>
+      <div class="reactions" id="reactions">
+        <button data-emoji="😄">😄</button><button data-emoji="🔥">🔥</button>
+        <button data-emoji="😮">😮</button><button data-emoji="👍">👍</button>
+        <button data-emoji="🎉">🎉</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

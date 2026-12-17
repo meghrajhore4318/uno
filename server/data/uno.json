@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "test-a": {
+      "id": "test-a",
+      "name": "Alice",
+      "avatar": "cat",
+      "games": 0,
+      "wins": 0
+    }
+  }
+}
